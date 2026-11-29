@@ -86,7 +86,7 @@
       <button class="tab" id="tab-result" onclick="setView('result')">結果</button>
     </div>
   </div>
-
+ 
   <div class="toolbar">
     <input class="field" id="company" placeholder="会社名（任意）" oninput="S.company=this.value">
     <span style="font-size:12px; font-weight:700; color:#6B7689; margin-left:6px;">取得目標</span>
@@ -96,10 +96,10 @@
     <button class="pdfbtn" onclick="window.print()">PDFとして保存</button>
     <button class="field" style="cursor:pointer; font-weight:700;" onclick="resetAll()">リセット</button>
   </div>
-
+ 
   <div id="app"></div>
 </div>
-
+ 
 <script>
 const CATS = { 1:"ガバナンスの整備", 2:"取引先管理", 3:"リスクの特定", 4:"攻撃等の防御", 5:"攻撃等の検知", 6:"インシデントへの対応", 7:"インシデントからの復旧" };
 const SELF = "自社で対応が必要";
@@ -260,7 +260,7 @@ const CRITERIA = [
 ];
 const CMAP = Object.fromEntries(CRITERIA.map(c => [c[0], c]));
 const PRODUCT_NOTE = {
-  "サポートアカデミー":"規程・体制・ルール整備の伴走支援","サポートアカデミー継続プラン":"年次点検・見直し運用の継続支援","SCSNavi":"SCS自己診断・ギャップ可視化","SCSNavi 2回目再診断":"年次の再診断で点検実績を確保","SEPS EPP":"エンドポイント保護・資産把握・パッチ管理","SEPS EDR":"端末の挙動検知・対応","LANSCOPE":"IT資産管理・ソフト制御・脆弱性把握","Cybereason/CrowdStrike":"EDR/XDRによる相関検知","SOC":"ログ監視・認証ログの月次レビュー代行","Cato":"SASE上のログ集約・脅威検知・境界制御","ジョーシス":"ID/デバイスのライフサイクル管理・棚卸","GMOトラストログイン":"SSO・MFA・アクセス制御","HENNGE":"クラウドMFA・アクセス制御","情報漏えい防ぐくん":"eラーニング・訓練記録の一元管理","バックアップサービス":"遠隔地バックアップ・リストア基盤","ICT見える化サポート":"ネットワーク図作成支援","ASM":"外部公開資産の継続スキャン","脆弱性診断":"境界機器・公開サーバの脆弱性評価","SG-ONE":"UTM/境界防御・Webフィルタ・メール対策","VSR":"仮想セキュアルータによる境界制御","WAF":"Webアプリケーション保護","ソリトンOnegate":"証明書ベースのアクセス制御","フォレンジック/IR":"インシデント時の調査・初動支援"
+  "サポートアカデミー":"規程・体制・ルール整備の伴走支援","サポートアカデミー継続プラン":"年次点検・見直し運用の継続支援","SCSNavi":"SCS自己診断・ギャップ可視化","SCSNavi 2回目再診断":"年次の点検に使える再診断","SEPS EPP":"エンドポイント保護・資産把握・パッチ管理","SEPS EDR":"端末の挙動検知・対応","LANSCOPE":"IT資産管理・ソフト制御・脆弱性把握","Cybereason/CrowdStrike":"EDR/XDRによる相関検知","SOC":"ログ監視・認証ログの月次レビュー代行","Cato":"SASE上のログ集約・脅威検知・境界制御","ジョーシス":"ID/デバイスのライフサイクル管理・棚卸","GMOトラストログイン":"SSO・MFA・アクセス制御","HENNGE":"クラウドMFA・アクセス制御","情報漏えい防ぐくん":"eラーニング・訓練記録の一元管理","バックアップサービス":"遠隔地バックアップ・リストア基盤","ICT見える化サポート":"ネットワーク図作成支援","ASM":"外部公開資産の継続スキャン","脆弱性診断":"境界機器・公開サーバの脆弱性評価","SG-ONE":"UTM/境界防御・Webフィルタ・メール対策","VSR":"仮想セキュアルータによる境界制御","WAF":"Webアプリケーション保護","ソリトンOnegate":"証明書ベースのアクセス制御","フォレンジック/IR":"インシデント時の調査・初動支援"
 };
 const QUESTIONS = [
   { id:"g1", cat:1, q:"関連法令・所管省庁の基準・取引先要求を踏まえた社内セキュリティルールが文書化され、全要員に周知されていますか？", ids:["1-1-1-1", "1-1-1-3"] },
@@ -316,11 +316,11 @@ const ANSWERS = [
 const STATUS_LABEL = { yes:"実施済", partial:"一部実施", no:"未実施", none:"未回答" };
 const OK="#2E9E6B", MID="#D9952F", NG="#D9596B", GRAY="#C9CFD8", CYAN="#2E5AAC";
 function colorOf(s){ return s==="yes"?OK:s==="partial"?MID:s==="no"?NG:GRAY; }
-
+ 
 const S = { target:4, answers:{}, idx:0, view:"survey", company:"", detail:{}, detailOpen:{} };
-
+ 
 function qs(){ return QUESTIONS.map(q => ({...q, ids:q.ids.filter(id => CMAP[id][1] <= S.target)})).filter(q => q.ids.length>0); }
-
+ 
 function compute(list){
   const crit={};
   list.forEach(q => { const a=S.answers[q.id]||"none"; const d=S.detail[q.id]||{}; q.ids.forEach(id => crit[id]=d[id]||a); });
@@ -343,7 +343,7 @@ function compute(list){
   const score=Object.values(byCat).reduce((s,c) => s+c.yes+c.partial*0.5,0);
   return { crit, byCat, gaps, products, selfOnly, total, score };
 }
-
+ 
 function setView(v){ S.view=v; render(); }
 function setTarget(t){ S.target=t; S.idx=0; render(); }
 function resetAll(){ if(confirm("回答をすべてクリアします。よろしいですか？")){ S.answers={}; S.idx=0; S.view="survey"; render(); } }
@@ -369,7 +369,7 @@ function setCrit(qid, cid, v){
 function go(d){ const list=qs(); S.idx=Math.max(0,Math.min(list.length-1,S.idx+d)); render(); }
 function jump(i){ S.idx=i; render(); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
+ 
 function render(){
   const list=qs();
   const answered=list.filter(x => S.answers[x.id]).length;
@@ -382,7 +382,7 @@ function render(){
   if(S.view==="survey"){ app.innerHTML = surveyHTML(list, answered); }
   else { app.innerHTML = resultHTML(list); }
 }
-
+ 
 function surveyHTML(list, answered){
   const idx=Math.min(S.idx, list.length-1);
   const q=list[idx];
@@ -401,7 +401,7 @@ function surveyHTML(list, answered){
     return '<button class="dot" title="Q'+(i+1)+'" onclick="jump('+i+')" style="width:'+sz+'px;height:'+sz+'px;background:'+(st?colorOf(st):(c?"#1F2A66":"#C9CFD8"))+';'+(c?"box-shadow:0 0 0 3px rgba(31,42,102,0.22)":"")+'"></button>';
   }).join("");
   const detailBlock='';
-
+ 
   return '<div class="card">'+
     '<div class="qmeta"><span class="qcat">'+q.cat+'. '+esc(CATS[q.cat])+'</span><span>全 '+list.length+' 問中 '+(idx+1)+' 問目／あと '+(list.length-answered)+' 問</span></div>'+
     '<div class="qtext">'+esc(q.q)+'</div>'+
@@ -411,7 +411,7 @@ function surveyHTML(list, answered){
     (idx<list.length-1 ? '<button class="navbtn primary" onclick="go(1)">次へ →</button>' : '<button class="navbtn primary" onclick="setView(\'result\')">結果を見る</button>')+
     '</div><div class="dots">'+dots+'</div></div>';
 }
-
+ 
 function catBreakdown(ids){
   const cnt={};
   ids.forEach(id => { const k=id[0]; cnt[k]=(cnt[k]||0)+1; });
@@ -427,7 +427,7 @@ function resultHTML(list){
   const stats=[["未実施",noCount,NG],["一部実施",partialCount,MID],["規程・運用で対応",r.selfOnly.length,"#1A2233"]];
   if(noneCount>0) stats.push(["未回答",noneCount,"#6B7689"]);
   const statHTML=stats.map(([l,v,c]) => '<div class="stat"><div style="font-size:11.5px;font-weight:700;color:#6B7689;">'+l+'</div><div style="font-size:26px;font-weight:700;color:'+c+';margin-top:3px;">'+v+'<span style="font-size:12px;color:#6B7689;margin-left:3px;">件</span></div></div>').join("");
-
+ 
   const catHTML=Object.keys(CATS).map(k => {
     const c=r.byCat[k]; if(!c.total) return "";
     const pct=Math.round((c.yes+c.partial*0.5)/c.total*100);
@@ -440,7 +440,7 @@ function resultHTML(list){
       '<div style="font-size:24px;font-weight:700;margin:7px 0 8px;color:'+pc+'">'+pct+'<span style="font-size:12px;color:#6B7689;">%</span></div>'+
       '<div style="display:flex;gap:1px;height:10px;">'+cells+'</div></div>';
   }).join("");
-
+ 
   // ===== 対策サービス：サポートアカデミー=規程レイヤー(AND) / 他ツール=代替可(OR) =====
   const W2={no:1,partial:0.5};
   const SAPO="サポートアカデミー";
@@ -458,7 +458,7 @@ function resultHTML(list){
   const denom={};
   CRITERIA.forEach(c => { if(c[1]<=S.target) c[3].forEach(p => { if(p!==SELF&&p!==SAPO) denom[p]=(denom[p]||0)+1; }); });
   Object.values(pm).forEach(p => { p.fit = denom[p.name] ? p.ids.length/denom[p.name] : 0; });
-
+ 
   // ツールの推奨セット（貪欲法・サポートアカデミー抜き）
   const toolGaps=r.gaps.filter(({c}) => c[3].some(p => p!==SELF && p!==SAPO));
   const totalCovW=toolGaps.reduce((s,{s:st}) => s+W2[st],0);
@@ -480,7 +480,7 @@ function resultHTML(list){
     }
   }
   const inSet=new Set(setPicks.map(x=>x.p.name));
-
+ 
   function prodCard(rankLabel, p, panelIds, note){
     return '<div class="prod"><button class="prodhead" onclick="var e=this.nextElementSibling;e.style.display=e.style.display===\'block\'?\'none\':\'block\'">'+
       '<span class="rank">'+rankLabel+'</span>'+
@@ -497,7 +497,7 @@ function resultHTML(list){
     return '<div class="shelfhead"><div style="margin:20px 0 4px;font-size:13.5px;font-weight:700;color:#1A2233;">'+title+'</div>'+
       '<div style="font-size:11.5px;color:#6B7689;margin-bottom:10px;">'+note+'</div></div>';
   }
-
+ 
   let servicesHTML='';
   if(sapoGaps.length===0 && Object.keys(pm).length===0){
     servicesHTML='<div style="color:#6B7689;font-size:13px;">製品・サービスで補う不足基準はありません。</div>';
@@ -506,23 +506,23 @@ function resultHTML(list){
     if(sapoGaps.length>0){
       const sapoP={name:SAPO, sts:{}};
       sapoGaps.forEach(g => sapoP.sts[g.id]=g.s);
-      servicesHTML+=shelfHead('まず必要：社内ルール・運用の整備',
-        'ツールを導入するだけでは満たせない項目です。社内ルールの整備とセットで進める必要があります（サポートアカデミーで伴走支援が可能）。');
-      servicesHTML+=prodCard('必', sapoP, sapoGaps.map(g=>g.id),
+      servicesHTML+=shelfHead('社内ルール・運用の整備が関わる項目',
+        'ツールを導入するだけでは満たせない項目です。社内ルールの整備とあわせて進める必要があります。当社では、整備を支援するサービスの一例としてサポートアカデミーを取り扱っています。');
+      servicesHTML+=prodCard('・', sapoP, sapoGaps.map(g=>g.id),
         '規程・体制・ルール整備の伴走支援（対象 '+sapoGaps.length+' 項目）');
     }
     // 棚1: ツールの組み合わせ
     if(setPicks.length>0){
       const marks=["①","②","③","④","⑤"];
-      servicesHTML+=shelfHead('おすすめのツールの組み合わせ',
-        '少ない数で不足を幅広くカバーできる順に選んでいます。番号の順に、上記のルール整備とあわせてご検討ください。');
+      servicesHTML+=shelfHead('対策に使われるツールの一例',
+        '不足している項目に関わる範囲が広い順に並べています。上記のルール整備とあわせてご検討ください。');
       servicesHTML+=setPicks.map((x,i) => prodCard(marks[i], x.p, x.addIds)).join("");
     }
     // 棚2: ピンポイント
     const point=Object.values(pm).filter(p=>!inSet.has(p.name)).sort((a,b)=>b.fit-a.fit||b.rawW-a.rawW).slice(0,4);
     if(point.length){
       servicesHTML+=shelfHead('あわせて検討したいサービス',
-        '対応できる範囲は限られますが、貴社に不足している部分をピンポイントで補えるサービスです。');
+        '貴社で不足している項目の一部に関わるサービスの一例です。');
       servicesHTML+=point.map(p => prodCard('・', p, p.ids)).join("");
     }
   }
@@ -535,7 +535,7 @@ function resultHTML(list){
       '<span style="font-weight:700;color:#8A93A6;">'+id+'</span>'+
       '<span style="font-weight:700;color:'+colorOf(s)+';">'+STATUS_LABEL[s]+'</span>'+
       '<span style="color:#2A3547;line-height:1.6;">'+esc(c[2])+'</span></div>').join("")+'</div>' : "";
-
+ 
   // 最弱分野（回答済みで充足率最下位）
   let weakest=null;
   Object.keys(CATS).forEach(k => {
@@ -546,12 +546,12 @@ function resultHTML(list){
   });
   const summary="★"+S.target+"の取得に向けて、未実施 "+noCount+" 件、一部実施 "+partialCount+" 件"+(noneCount>0?"、未回答 "+noneCount+" 件":"")+" の評価基準があります。うち "+r.selfOnly.length+" 件は規程・運用での対応が中心です。"+
     (weakest ? '<br><span style="color:'+(weakest.pct>=80?OK:weakest.pct>=50?MID:NG)+';font-weight:700;">最優先で底上げすべき分野：'+weakest.k+'. '+esc(CATS[weakest.k])+'（充足率 '+weakest.pct+'%）</span>' : "");
-
+ 
   const company=(S.company||"").trim();
   const today=new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
   const printHead='<div class="printhead"><div style="font-size:21px;font-weight:700;letter-spacing:0.04em;">'+esc(company||"貴社")+'　御中</div>'+
     '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#6B7689;margin-top:6px;"><span>SCS ギャップ診断　★'+S.target+' 取得に向けた現状診断結果</span><span>'+today+'</span></div></div>';
-
+ 
   return printHead+'<div class="hero"><div style="min-width:190px;">'+
     '<div style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;color:#2E5AAC;">★'+S.target+' 基準の充足率</div>'+
     '<div style="display:flex;align-items:flex-end;gap:3px;margin-top:4px;"><div class="pct" style="color:'+pctColor+'">'+rp+'</div><div style="font-size:22px;font-weight:700;color:#B9C6FF;padding-bottom:12px;">%</div></div>'+
@@ -565,11 +565,12 @@ function resultHTML(list){
     '<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:'+NG+'"></span>未実施</span>'+
     '<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:'+GRAY+'"></span>未回答</span>'+
     '<span style="margin-left:auto;">1マス＝評価基準1件</span></div></div>'+
-    '<div class="section pagebreak"><h2 style="font-size:16px;font-weight:700;margin:0 0 5px;">★'+S.target+' 取得に向けた対策サービス</h2>'+
-    '<div style="font-size:12.5px;color:#6B7689;margin-bottom:4px;">カードをクリックすると対象の評価基準を確認できます。</div>'+servicesHTML+'</div>'+
-    selfSection;
+    '<div class="section pagebreak"><h2 style="font-size:16px;font-weight:700;margin:0 0 5px;">不足している項目への対策の一例</h2>'+
+    '<div style="font-size:12.5px;color:#6B7689;margin-bottom:4px;line-height:1.8;">評価基準を満たす方法は複数あり、特定の製品の導入が必須とされているものではありません。以下は、一般的な対策手段のうち当社が取り扱っているサービスの一例です。カードをクリックすると対象の評価基準を確認できます。</div>'+servicesHTML+'</div>'+
+    selfSection+
+    '<div style="font-size:12px;color:#6B7689;line-height:1.8;margin-top:8px;">※本診断は自己チェックの目安であり、★の取得を保証するものではありません。掲載しているサービスは対策の一例で、導入により評価基準を満たすことを保証するものではありません。</div>';
 }
-
+ 
 document.addEventListener("keydown", e => {
   if(S.view!=="survey") return;
   if(e.key==="1") answer("yes");
@@ -582,3 +583,4 @@ render();
 </script>
 </body>
 </html>
+ 
